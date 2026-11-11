@@ -4,6 +4,7 @@ import java.util.Collection;
 
 import com.mojang.brigadier.CommandDispatcher;
 
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
@@ -17,7 +18,7 @@ public class JadeServerCommand {
 
 	public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
 		dispatcher.register(Commands.literal(Jade.ID)
-				.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+				.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
 				.then(Commands.literal("show")
 						.then(Commands.argument("targets", EntityArgument.players())
 								.executes(context -> showOrHideFromServer(EntityArgument.getPlayers(context, "targets"), true))))

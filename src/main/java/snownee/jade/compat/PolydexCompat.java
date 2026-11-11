@@ -2,12 +2,9 @@ package snownee.jade.compat;
 
 import org.jspecify.annotations.Nullable;
 
-import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.tree.LiteralCommandNode;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientPacketListener;
-import net.minecraft.client.multiplayer.ClientSuggestionProvider;
+import net.minecraft.commands.SuggestionBox;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
@@ -18,8 +15,14 @@ public class PolydexCompat implements RecipeLookupPlugin {
 		if (connection == null) {
 			return RecipeLookupResult.FAIL;
 		}
-		CommandDispatcher<ClientSuggestionProvider> commands = connection.getCommands();
-		if (!(commands.getRoot().getChild("polydex") instanceof LiteralCommandNode)) {
+		SuggestionBox commandSuggestions = connection.commandSuggestions();
+		boolean hasPolydex = commandSuggestions.parse("polydex", connection.getSuggestionsProvider())
+				.parseResults()
+				.getContext()
+				.getNodes()
+				.stream()
+				.anyMatch(node -> node.getNode().getName().equals("polydex"));
+		if (!hasPolydex) {
 			return RecipeLookupResult.FAIL;
 		}
 		Identifier id = specialId != null ? specialId : itemStack.typeHolder().unwrapKey().orElseThrow().identifier();

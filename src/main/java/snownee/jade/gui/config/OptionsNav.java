@@ -2,7 +2,6 @@ package snownee.jade.gui.config;
 
 import java.util.List;
 
-import org.joml.Vector2i;
 import org.jspecify.annotations.Nullable;
 
 import net.minecraft.client.Minecraft;
@@ -18,8 +17,6 @@ import net.minecraft.client.gui.narration.NarratedElementType;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.navigation.FocusNavigationEvent;
 import net.minecraft.client.gui.navigation.ScreenDirection;
-import net.minecraft.client.gui.navigation.ScreenRectangle;
-import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.resources.Identifier;
@@ -169,14 +166,7 @@ public class OptionsNav extends SmoothScrollableList<OptionsNav.Entry> {
 
 		protected void refreshTooltip() {
 			if (10 + title.getTextWidth() > parent.getRowWidth()) {
-				tooltip = new WidgetTooltipHolder() {
-					@Override
-					public ClientTooltipPositioner createTooltipPositioner(ScreenRectangle screenRectangle, boolean bl, boolean bl2) {
-						return new FixedTooltipPositioner(new Vector2i(
-								screenRectangle.left() + 10,
-								screenRectangle.top() + (screenRectangle.height() / 2) - (title.font.lineHeight / 2)));
-					}
-				};
+				tooltip = new WidgetTooltipHolder();
 				tooltip.set(Tooltip.create(title.title()));
 			} else {
 				tooltip = null;

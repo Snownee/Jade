@@ -72,9 +72,6 @@ accessible field net/minecraft/world/level/storage/loot/entries/CompositeEntryBa
 accessible field net/minecraft/world/level/storage/loot/entries/LootPoolEntryContainer condition Ljava/util/Optional;
 accessible field net/minecraft/world/level/storage/loot/LootPool entries Ljava/util/List;
 
-accessible method net/minecraft/client/gui/components/WidgetTooltipHolder createTooltipPositioner (Lnet/minecraft/client/gui/navigation/ScreenRectangle;ZZ)Lnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;
-extendable method net/minecraft/client/gui/components/WidgetTooltipHolder createTooltipPositioner (Lnet/minecraft/client/gui/navigation/ScreenRectangle;ZZ)Lnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;
-
 accessible method net/minecraft/client/GameNarrator narrateMessage (Ljava/lang/String;Z)V
 accessible method net/minecraft/client/GameNarrator logNarratedMessage (Ljava/lang/String;)V
 
