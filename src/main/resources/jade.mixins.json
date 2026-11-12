@@ -16,6 +16,7 @@
 		"GuiGraphicsExtractorMixin",
 		"LanguageManagerMixin",
 		"PreparedTextBuilderMixin",
+		"SpriteContentsAccess",
 		"key_extension.KeyBindsListMixin",
 		"key_extension.KeyMappingMixin"
 	],

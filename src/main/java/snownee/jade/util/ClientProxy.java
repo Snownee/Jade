@@ -5,7 +5,6 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
-import java.util.function.BiConsumer;
 import java.util.function.Function;
 import java.util.function.Predicate;
 
@@ -228,14 +227,17 @@ public final class ClientProxy implements ClientModInitializer {
 		return !config.shouldHideFromGUIs();
 	}
 
-	public static void getFluidSpriteAndColor(JadeFluidObject fluid, BiConsumer<@Nullable TextureAtlasSprite, Integer> consumer) {
+	public static FluidSpriteColor getFluidSpriteAndColor(JadeFluidObject fluid) {
 		Fluid type = fluid.typeHolder().value();
 		FluidVariant variant = FluidVariant.of(type, fluid.getComponents());
 		FluidModel model = Minecraft.getInstance().getModelManager().getFluidStateModelSet().get(type.defaultFluidState());
 		TextureAtlasSprite sprite = model.stillMaterial().sprite();
 		FluidVariantRenderHandler handler = FluidVariantRendering.getHandlerOrDefault(type);
 		int fluidColor = handler.getColor(variant, Minecraft.getInstance().level, BlockPos.ZERO);
-		consumer.accept(sprite, fluidColor);
+		return new FluidSpriteColor(sprite, fluidColor);
+	}
+
+	public record FluidSpriteColor(@Nullable TextureAtlasSprite sprite, int color) {
 	}
 
 	public static void renderItemDecorationsExtra(
@@ -372,6 +374,7 @@ public final class ClientProxy implements ClientModInitializer {
 				});
 
 		JadeClient.init();
+		CommonProxy.runDemoBootstrap("registerClient");
 		ResourceLoader.get(PackType.SERVER_DATA).registerReloadListener(
 				HarvestToolProvider.INSTANCE.getUid(),
 				HarvestToolProvider.INSTANCE);

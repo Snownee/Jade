@@ -360,6 +360,17 @@ public final class CommonProxy implements ModInitializer {
 		return FabricLoader.getInstance().isDevelopmentEnvironment();
 	}
 
+	public static void runDemoBootstrap(String method) {
+		if (!isDevEnv()) {
+			return;
+		}
+		try {
+			Class.forName("snownee.jade.test.DemoBootstrap").getMethod(method).invoke(null);
+		} catch (ReflectiveOperationException e) {
+			throw new IllegalStateException("Failed to run demo bootstrap method: " + method, e);
+		}
+	}
+
 	public static Identifier getId(Block block) {
 		return BuiltInRegistries.BLOCK.getKey(block);
 	}
@@ -622,6 +633,7 @@ public final class CommonProxy implements ModInitializer {
 		});
 
 		Jade.registerGameRules();
+		runDemoBootstrap("registerCommon");
 	}
 
 	public record Entrypoint(EntrypointContainer<IWailaPlugin> container) {

@@ -52,12 +52,25 @@ public class ProgressElement extends ResizeableElement implements StyledElement 
 				alignSelfStretch();
 			}
 		}
+		applyFluidAlpha();
 	}
 
 	public ProgressElement(ProgressView view, int width, int height) {
 		this.view = view;
 		this.width = width;
 		this.height = height;
+		applyFluidAlpha();
+	}
+
+	private void applyFluidAlpha() {
+		if (view.text == null) {
+			return;
+		}
+		for (ProgressView.Part part : view.parts) {
+			if (part.overlay() instanceof FluidStackElement fluid) {
+				fluid.setAlpha(DisplayHelper.INSTANCE.getFluidAlpha(fluid.getFluid()));
+			}
+		}
 	}
 
 	@Override

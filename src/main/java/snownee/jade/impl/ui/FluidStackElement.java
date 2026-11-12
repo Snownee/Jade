@@ -18,10 +18,19 @@ import snownee.jade.util.ComponentHolders;
 public class FluidStackElement extends ProgressOverlayElement {
 
 	private final JadeFluidObject fluid;
+	private float alpha = 1F;
 
 	public FluidStackElement(JadeFluidObject fluid) {
 		this.fluid = Objects.requireNonNull(fluid);
 		width = height = 16;
+	}
+
+	public void setAlpha(float alpha) {
+		this.alpha = alpha;
+	}
+
+	public JadeFluidObject getFluid() {
+		return fluid;
 	}
 
 	@Override
@@ -30,7 +39,7 @@ public class FluidStackElement extends ProgressOverlayElement {
 			return;
 		}
 		if (floatingRect == null) {
-			DisplayHelper.INSTANCE.drawFluid(graphics, getX(), getY(), fluid, width, height, JadeFluidObject.bucketVolume());
+			DisplayHelper.INSTANCE.drawFluid(graphics, getX(), getY(), fluid, width, height, JadeFluidObject.bucketVolume(), alpha);
 		} else {
 			DisplayHelper.INSTANCE.drawFluid(
 					graphics,
@@ -39,7 +48,8 @@ public class FluidStackElement extends ProgressOverlayElement {
 					fluid,
 					floatingRect.getWidth(),
 					floatingRect.getHeight(),
-					JadeFluidObject.bucketVolume());
+					JadeFluidObject.bucketVolume(),
+					alpha);
 		}
 		if (mouseX != -1 && getRectangle().containsPoint(mouseX, mouseY)) {
 			setHoverEffect(
