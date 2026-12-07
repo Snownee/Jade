@@ -364,8 +364,15 @@ public final class CommonProxy implements ModInitializer {
 		if (!isDevEnv()) {
 			return;
 		}
+		Class<?> bootstrap;
 		try {
-			Class.forName("snownee.jade.test.DemoBootstrap").getMethod(method).invoke(null);
+			bootstrap = Class.forName("snownee.jade.test.DemoBootstrap");
+		} catch (ClassNotFoundException _) {
+			// Demo sources are excluded from production jars, but the running game may still be a dev environment.
+			return;
+		}
+		try {
+			bootstrap.getMethod(method).invoke(null);
 		} catch (ReflectiveOperationException e) {
 			throw new IllegalStateException("Failed to run demo bootstrap method: " + method, e);
 		}

@@ -10,6 +10,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import snownee.jade.JadeClient;
@@ -101,8 +102,7 @@ public class PinScreen extends Screen {
 						return false;
 					}))) {
 				Objects.requireNonNull(minecraft).getSoundManager().play(SimpleSoundInstance.forUI(
-						SoundEvents.EXPERIENCE_ORB_PICKUP,
-						1.0F));
+						Holder.direct(SoundEvents.EXPERIENCE_ORB_PICKUP)));
 			}
 		}
 		return super.keyPressed(keyEvent);

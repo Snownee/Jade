@@ -117,7 +117,7 @@ public abstract class PreviewOptionsScreen extends BaseOptionsScreen {
 			dragOffsetX = event.x() - centerX;
 			dragOffsetY = event.y() - centerY;
 		} else {
-			minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0f));
+			minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
 			int xIndex = Math.clamp((int) (event.x() / (width / 3D)), 0, 2);
 			int yIndex = Math.clamp((int) (event.y() / (height / 3D)), 0, 2);
 			if (xIndex == 1 && yIndex == 1) {
@@ -176,7 +176,7 @@ public abstract class PreviewOptionsScreen extends BaseOptionsScreen {
 			if (keyEvent.isEscape()) {
 				adjustingPosition = false;
 				adjustDragging = false;
-				minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0f));
+				minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
 			}
 			return true;
 		}

@@ -26,7 +26,7 @@ import snownee.jade.util.ModIdentification;
 @Mixin(CreativeModeInventoryScreen.class)
 public class CreativeModeInventoryScreenMixin {
 	@Unique
-	private static final String TOOLTIP_LAMBDA = "lambda$new$0(Lnet/minecraft/world/inventory/Slot;)Lnet/minecraft/client/gui/components/Tooltip;";
+	private static final String TOOLTIP_LAMBDA = "lambda$new$4(Lnet/minecraft/world/inventory/Slot;Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/client/gui/components/Tooltip;";
 
 	@WrapOperation(
 			method = TOOLTIP_LAMBDA,

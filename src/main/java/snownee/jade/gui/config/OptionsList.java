@@ -39,6 +39,7 @@ import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.gui.narration.NarratedElementType;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
+import net.minecraft.client.gui.narration.NarrationTrigger;
 import net.minecraft.client.gui.navigation.FocusNavigationEvent;
 import net.minecraft.client.gui.navigation.ScreenAxis;
 import net.minecraft.client.gui.navigation.ScreenDirection;
@@ -1441,7 +1442,7 @@ public class OptionsList extends SmoothScrollableList<OptionsList.Entry> {
 			return List.of(new NarratableEntry() {
 
 				@Override
-				public NarratableEntry.NarrationPriority narrationPriority() {
+				public NarratableEntry.NarrationPriority narrationPriority(NarrationTrigger trigger) {
 					return NarratableEntry.NarrationPriority.HOVERED;
 				}
 

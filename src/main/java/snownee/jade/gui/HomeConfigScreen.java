@@ -22,6 +22,7 @@ import net.minecraft.client.gui.screens.ConfirmLinkScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.core.Holder;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -443,9 +444,9 @@ public class HomeConfigScreen extends Screen {
 					color = random.nextBoolean() ? 0xFFD427 : 0xF0C415;
 					Objects.requireNonNull(minecraft);
 					minecraft.getSoundManager().play(SimpleSoundInstance.forUI(
-							random.nextBoolean() ?
+							Holder.direct(random.nextBoolean() ?
 									SoundEvents.FIREWORK_ROCKET_BLAST :
-									SoundEvents.FIREWORK_ROCKET_LARGE_BLAST, 0.7F));
+									SoundEvents.FIREWORK_ROCKET_LARGE_BLAST), 0.7F, 0.25F));
 				}
 			}
 			if (!persistent) {

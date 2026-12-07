@@ -20,6 +20,7 @@ import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.ConfirmScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentUtils;
 import net.minecraft.network.chat.MutableComponent;
@@ -243,7 +244,7 @@ public class WailaConfigScreen extends PreviewOptionsScreen {
 					w.active = false;
 					Jade.loadPlugins();
 					w.active = true;
-					Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.PLAYER_LEVELUP, 1.0f));
+					Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(Holder.direct(SoundEvents.PLAYER_LEVELUP)));
 				}).size(100, 20).build()));
 		Component reset = Component.translatable("controls.reset").withStyle(ChatFormatting.RED);
 		Component title = options.makeTitle("reset_settings").withStyle(ChatFormatting.RED);
