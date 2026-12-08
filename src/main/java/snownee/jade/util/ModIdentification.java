@@ -77,7 +77,7 @@ public class ModIdentification implements ResourceManagerReloadListener {
 	}
 
 	public static String getModName(Entity entity) {
-		if (entity instanceof Painting painting) {
+		if (entity instanceof Painting painting && painting.getVariant().unwrapKey().isPresent()) {
 			return getModName(painting.getVariant().unwrapKey().orElseThrow().location());
 		}
 		if (entity instanceof ItemEntity itemEntity) {
