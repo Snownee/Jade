@@ -1,6 +1,7 @@
 package snownee.jade.util;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.function.Function;
 import java.util.stream.Stream;
 
@@ -20,6 +21,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
 import net.minecraft.util.Mth;
+import net.minecraft.util.Tuple;
 import net.minecraft.world.item.ItemStack;
 import snownee.jade.addon.universal.ItemIterator;
 import snownee.jade.api.Accessor;
@@ -38,30 +40,72 @@ public final class JadeFabricUtils {
 	}
 
 	public static List<ViewGroup<CompoundTag>> fromFluidStorage(Storage<FluidVariant> storage, DynamicOps<Tag> ops) {
-		List<CompoundTag> list = Lists.newArrayList();
-		long emptyCapacity = 0;
-		for (var view : storage) {
-			long capacity = view.getCapacity();
-			if (capacity <= 0) {
-				continue;
+		FluidCollectingResult result = fromFluidStorageStream(storage);
+		if (result.tanks == 0) {
+			return List.of();
+		}
+		List<Tuple<JadeFluidObject, Long>> list = Lists.newArrayList();
+		int maxTanks = result.emptyTanks == 0 ? 5 : 4;
+		if (result.tanks - result.emptyTanks <= maxTanks) {
+			list.addAll(result.stream.toList());
+		} else {
+			result.stream.takeWhile($ -> list.size() <= maxTanks).forEach(tuple1 -> {
+				for (Tuple<JadeFluidObject, Long> tuple2 : list) {
+					if (JadeFluidObject.isSameFluidSameComponents(tuple1.getA(), tuple2.getA())) {
+						return;
+					}
+				}
+				list.add(tuple1);
+			});
+		}
+		int remaining = result.tanks - result.emptyTanks - list.size();
+		if (result.emptyTanks > 0) {
+			list.add(new Tuple<>(JadeFluidObject.empty(), result.emptyCapacity));
+		}
+		ViewGroup<CompoundTag> group = new ViewGroup<>(list.stream()
+				.map(tuple -> FluidView.writeDefault(tuple.getA(), tuple.getB(), ops))
+				.toList());
+		if (remaining > 0) {
+			group.getExtraData().putInt("+", remaining);
+		}
+		return List.of(group);
+	}
+
+	public static FluidCollectingResult fromFluidStorageStream(Storage<FluidVariant> storage) {
+		FluidCollectingResult result = new FluidCollectingResult();
+		storage.forEach($ -> {
+			if ($.getCapacity() > 0) {
+				result.tanks++;
+				if ($.isResourceBlank() || $.getAmount() <= 0) {
+					result.emptyTanks++;
+				}
 			}
-			if (view.isResourceBlank() || view.getAmount() <= 0) {
-				emptyCapacity = LongMath.saturatedAdd(emptyCapacity, capacity);
-				continue;
-			}
-			list.add(FluidView.writeDefault(
-					JadeFluidObject.of(
-							view.getResource().getFluid(),
-							view.getAmount(),
-							view.getResource().getComponents()), capacity, ops));
+		});
+		if (result.tanks == 0) {
+			result.stream = Stream.empty();
+		} else {
+			result.stream = Streams.stream(storage.iterator()).map($ -> {
+				long capacity = $.getCapacity();
+				if (capacity <= 0) {
+					return null;
+				}
+				if ($.isResourceBlank() || $.getAmount() <= 0) {
+					result.emptyCapacity = LongMath.saturatedAdd(result.emptyCapacity, capacity);
+					return null;
+				}
+				return new Tuple<>(
+						JadeFluidObject.of($.getResource().getFluid(), $.getAmount(), $.getResource().getComponents()),
+						capacity);
+			}).filter(Objects::nonNull);
 		}
-		if (list.isEmpty() && emptyCapacity > 0) {
-			list.add(FluidView.writeDefault(JadeFluidObject.empty(), emptyCapacity, ops));
-		}
-		if (!list.isEmpty()) {
-			return List.of(new ViewGroup<>(list));
-		}
-		return List.of();
+		return result;
+	}
+
+	public static class FluidCollectingResult {
+		public Stream<Tuple<JadeFluidObject, Long>> stream = Stream.empty();
+		public long emptyCapacity;
+		public int tanks;
+		public int emptyTanks;
 	}
 
 	public static ItemIterator<? extends Storage<ItemVariant>> fromItemStorage(Storage<ItemVariant> storage, int fromIndex) {

@@ -279,6 +279,7 @@
 	"jade.fluid.with_capacity": "%s / %s",
 	"jade.fluid.empty": "空",
 	"jade.fluid.text": "%s：%s",
+	"jade.fluid.more_tanks": "另有%s个储罐",
 	"config.jade.plugin_minecraft.lectern": "讲台",
 	"config.jade.plugin_minecraft.animal_owner": "动物主人",
 	"config.jade.plugin_minecraft.animal_owner_extra_msg": "马,宠物",
