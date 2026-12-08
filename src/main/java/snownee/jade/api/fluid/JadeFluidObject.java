@@ -89,7 +89,7 @@ public class JadeFluidObject implements TypedInstance<Fluid> {
 	/**
 	 * Creates a fluid object with the given amount.
 	 *
-	 * @param fluid fluid type
+	 * @param fluid  fluid type
 	 * @param amount amount in millibuckets
 	 * @return fluid object
 	 */
@@ -100,8 +100,8 @@ public class JadeFluidObject implements TypedInstance<Fluid> {
 	/**
 	 * Creates a fluid object with the given amount and components.
 	 *
-	 * @param fluid fluid type
-	 * @param amount amount in millibuckets
+	 * @param fluid      fluid type
+	 * @param amount     amount in millibuckets
 	 * @param components attached data components
 	 * @return fluid object
 	 */
@@ -117,8 +117,8 @@ public class JadeFluidObject implements TypedInstance<Fluid> {
 	/**
 	 * Creates a fluid object.
 	 *
-	 * @param type fluid holder
-	 * @param amount amount in millibuckets
+	 * @param type       fluid holder
+	 * @param amount     amount in millibuckets
 	 * @param components attached data components
 	 */
 	public JadeFluidObject(Holder<Fluid> type, long amount, DataComponentPatch components) {
@@ -182,7 +182,7 @@ public class JadeFluidObject implements TypedInstance<Fluid> {
 	/**
 	 * Returns whether two fluid objects represent the same fluid and matching components.
 	 *
-	 * @param first first fluid object
+	 * @param first  first fluid object
 	 * @param second second fluid object
 	 * @return {@code true} if both objects are equivalent for display
 	 */

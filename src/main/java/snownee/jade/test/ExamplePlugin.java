@@ -29,7 +29,6 @@ public class ExamplePlugin implements IWailaPlugin {
 	public static final Identifier UID_TEST_FUEL = Identifier.parse("debug:furnace_fuel");
 	public static final Identifier UID_TEST_BREWING = Identifier.parse("debug:item_storage");
 	public static final Identifier UID_TEST_FLUIDS = Identifier.parse("debug:fluid_storage");
-	public static final Identifier UID_TEST_COLORED_FLUIDS = Identifier.parse("debug:colored_fluid_storage");
 	public static final Identifier UID_TEST_ENERGY = Identifier.parse("debug:energy_storage");
 	public static final Identifier UID_TEST_PROGRESS = Identifier.parse("debug:progress");
 	public static final Identifier UID_TEST_STR_CFG = Identifier.parse("debug:furnace_fuel.str_cfg");
@@ -41,7 +40,6 @@ public class ExamplePlugin implements IWailaPlugin {
 		registration.registerItemStorage(ExampleItemStorageProvider.INSTANCE, BrewingStandBlockEntity.class);
 		registration.registerItemStorage(HideThingsExtensionProvider.instance(), DispenserBlockEntity.class);
 		registration.registerFluidStorage(ExampleFluidStorageProvider.INSTANCE, Slime.class);
-		registration.registerFluidStorage(DemoFluidStorageProvider.INSTANCE, DemoLiquidBlock.class);
 		registration.registerEnergyStorage(ExampleEnergyStorageProvider.INSTANCE, Sheep.class);
 		registration.registerProgress(ExampleProgressProvider.INSTANCE, AbstractFurnaceBlockEntity.class);
 	}
@@ -83,7 +81,6 @@ public class ExamplePlugin implements IWailaPlugin {
 
 		registration.registerItemStorageClient(ExampleItemStorageProvider.INSTANCE);
 		registration.registerFluidStorageClient(ExampleFluidStorageProvider.INSTANCE);
-		registration.registerFluidStorageClient(DemoFluidStorageProvider.INSTANCE);
 		registration.registerEnergyStorageClient(ExampleEnergyStorageProvider.INSTANCE);
 		registration.registerProgressClient(ExampleProgressProvider.INSTANCE);
 

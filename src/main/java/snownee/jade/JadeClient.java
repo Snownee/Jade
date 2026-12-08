@@ -186,23 +186,21 @@ public final class JadeClient {
 		}
 
 		while (JadeKeys.showUses().consumeClick()) {
-			lookupRecipes(true, getLookupItemStack());
+			lookupRecipes(true);
 		}
 
 		while (JadeKeys.showRecipes().consumeClick()) {
-			lookupRecipes(false, getLookupItemStack());
+			lookupRecipes(false);
 		}
 	}
 
-	private static ItemStack getLookupItemStack() {
-		if (tickHandler.state == null) {
-			return ItemStack.EMPTY;
+	public static void lookupRecipes(boolean uses) {
+		if (recipeLookupPlugins.isEmpty() || tickHandler.state == null) {
+			return;
 		}
-		return tickHandler.state.accessor().getPickedResult();
-	}
-
-	public static void lookupRecipes(boolean uses, ItemStack itemStack) {
-		if (recipeLookupPlugins.isEmpty() || itemStack.isEmpty()) {
+		Accessor<?> accessor = tickHandler.state.accessor();
+		ItemStack itemStack = accessor.getPickedResult();
+		if (itemStack.isEmpty()) {
 			return;
 		}
 		Identifier specialId = ModIdentification.getSpecialId(itemStack).orElse(null);
