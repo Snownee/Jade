@@ -209,14 +209,14 @@ publishMods {
     displayName = "[NeoForge ${supported_version}] ${mod_version}"
     version = realVersion
 
-//    curseforge {
-//        projectId = "324717"
-//        client = true
-//        server = true
-//        accessToken = providers.environmentVariable("CURSE_TOKEN")
-//        minecraftVersions.add(minecraft_version)
-//        optional("jei")
-//    }
+    curseforge {
+        projectId = "324717"
+        client = true
+        server = true
+        accessToken = providers.environmentVariable("CURSE_TOKEN")
+        minecraftVersions.add(minecraft_version)
+        optional("jei")
+    }
     modrinth {
         projectId = "nvQzSEkH"
         accessToken = providers.environmentVariable("MODRINTH_TOKEN")
