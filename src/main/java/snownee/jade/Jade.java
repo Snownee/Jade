@@ -1,7 +1,6 @@
 package snownee.jade;
 
 import java.util.List;
-import java.util.Objects;
 import java.util.Set;
 
 import org.jspecify.annotations.Nullable;
@@ -50,6 +49,7 @@ public class Jade {
 	public static final long REQUEST_INTERVAL_NANOS = 50_000_000L;
 	public static final Logger LOGGER = LogUtils.getLogger();
 	public static final Set<String> DISABLED_PLUGINS = Sets.newHashSet();
+	private static final int DEFAULT_MAX_POSITION_DEVIATION = 21;
 	private static @Nullable GameRule<Integer> MAX_POSITION_DEVIATION;
 	private static final Supplier<JsonConfig<WailaConfig.Root>> rootConfig = Suppliers.memoize(() -> new JsonConfig<>(
 			ID + "/" + ID,
@@ -276,7 +276,13 @@ public class Jade {
 	}
 
 	public static void registerGameRules() {
-		MAX_POSITION_DEVIATION = GameRules.registerInteger("jade:max_position_deviation", GameRuleCategory.MISC, 21, 0, 1000);
+		// The rule is only meaningful on servers, but registering it on the client also registers it
+		// in the integrated server, which persists it into singleplayer worlds. Servers without Jade
+		// cannot resolve the key and log an error when loading such a world. (#830)
+		if (CommonProxy.isPhysicallyClient()) {
+			return;
+		}
+		MAX_POSITION_DEVIATION = GameRules.registerInteger("jade:max_position_deviation", GameRuleCategory.MISC, DEFAULT_MAX_POSITION_DEVIATION, 0, 1000);
 	}
 
 	public static boolean tryAcquireRequest(ServerPlayer player) {
@@ -291,7 +297,9 @@ public class Jade {
 		if (level.getServer().isSingleplayerOwner(new NameAndId(player.getGameProfile()))) {
 			return false;
 		}
-		double maxDistance = Mth.square(baseReach + level.getGameRules().get(Objects.requireNonNull(MAX_POSITION_DEVIATION)));
+		GameRule<Integer> rule = MAX_POSITION_DEVIATION;
+		int maxDeviation = rule == null ? DEFAULT_MAX_POSITION_DEVIATION : level.getGameRules().get(rule);
+		double maxDistance = Mth.square(baseReach + maxDeviation);
 		return pos.distSqr(player.blockPosition()) > maxDistance;
 	}
 
