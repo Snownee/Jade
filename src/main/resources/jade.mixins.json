@@ -16,6 +16,7 @@
 		"CreativeModeInventoryScreenMixin",
 		"FogRendererMixin",
 		"GuiGraphicsExtractorMixin",
+		"GuiRendererMixin",
 		"LanguageManagerMixin",
 		"PreparedTextBuilderMixin",
 		"SpriteContentsAccess",
