@@ -77,8 +77,16 @@ public class DisplayHelper implements IDisplayHelper {
 		if (stack.isEmpty()) {
 			return;
 		}
+		float alpha = INSTANCE.opacity();
 		graphics.pose().pushMatrix();
-		graphics.itemBar(stack, i, j);
+		if (alpha >= 1F) {
+			graphics.itemBar(stack, i, j);
+		} else if (stack.isBarVisible()) {
+			int left = i + 2;
+			int top = j + 13;
+			fill(graphics, GuiPipeline.DEFAULT, left, top, left + 13, top + 2, Overlay.applyAlpha(-16777216, alpha));
+			fill(graphics, GuiPipeline.DEFAULT, left, top, left + stack.getBarWidth(), top + 1, Overlay.applyAlpha(ARGB.opaque(stack.getBarColor()), alpha));
+		}
 		if (stack.getCount() != 1 || text != null) {
 			String s = text == null ? INSTANCE.humanReadableNumber(stack.getCount(), "", false, null) : text;
 			boolean smaller = s.length() > 3;
@@ -87,7 +95,7 @@ public class DisplayHelper implements IDisplayHelper {
 			int y = smaller ? 23 : 13;
 			graphics.pose().pushMatrix();
 			graphics.pose().scale(scale);
-			int color = IThemeHelper.get().theme().text.itemAmountColor();
+			int color = Overlay.applyAlpha(IThemeHelper.get().theme().text.itemAmountColor(), alpha);
 			graphics.text(font, s, i + x - font.width(s), j + y, color, true);
 			graphics.pose().popMatrix();
 		}
@@ -123,13 +131,18 @@ public class DisplayHelper implements IDisplayHelper {
 
 	@Override
 	public void drawItem(GuiGraphicsExtractor graphics, float x, float y, ItemStack stack, float scale, @Nullable String text) {
-		if (opacity() < 0.5F) {
+		float alpha = opacity();
+		if (alpha <= 0F) {
 			return;
 		}
 		graphics.pose().pushMatrix();
 		graphics.pose().translate(x, y);
 		graphics.pose().scale(scale);
-		graphics.fakeItem(stack, 0, 0);
+		if (alpha >= 1F) {
+			graphics.fakeItem(stack, 0, 0);
+		} else {
+			FadedItems.submit(graphics, stack, 0, 0, alpha);
+		}
 		renderGuiItemDecorations(graphics, font(), stack, 0, 0, text);
 		graphics.pose().popMatrix();
 	}
