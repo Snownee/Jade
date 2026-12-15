@@ -621,7 +621,11 @@ public class OptionsList extends SmoothScrollableList<OptionsList.Entry> {
 	}
 
 	public OptionValue<Float> slider(String optionName, Supplier<Float> getter, Consumer<Float> setter) {
-		return slider(optionName, getter, setter, 0, 1, FloatUnaryOperator.identity());
+		return slider(optionName, getter, setter, 0, 1, FloatUnaryOperator.identity(), SliderOptionValue.Unit.NONE);
+	}
+
+	public OptionValue<Float> slider(String optionName, Supplier<Float> getter, Consumer<Float> setter, SliderOptionValue.Unit unit) {
+		return slider(optionName, getter, setter, 0, 1, FloatUnaryOperator.identity(), unit);
 	}
 
 	public OptionValue<Float> slider(
@@ -631,7 +635,18 @@ public class OptionsList extends SmoothScrollableList<OptionsList.Entry> {
 			float min,
 			float max,
 			FloatUnaryOperator aligner) {
-		return add(new SliderOptionValue(namespace, optionName, getter, setter, min, max, aligner));
+		return slider(optionName, getter, setter, min, max, aligner, SliderOptionValue.Unit.NONE);
+	}
+
+	public OptionValue<Float> slider(
+			String optionName,
+			Supplier<Float> getter,
+			Consumer<Float> setter,
+			float min,
+			float max,
+			FloatUnaryOperator aligner,
+			SliderOptionValue.Unit unit) {
+		return add(new SliderOptionValue(namespace, optionName, getter, setter, min, max, aligner, unit));
 	}
 
 	public <T> OptionValue<T> input(String optionName, Supplier<T> getter, Consumer<T> setter, Predicate<String> validator) {
