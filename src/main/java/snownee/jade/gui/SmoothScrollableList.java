@@ -29,8 +29,9 @@ public abstract class SmoothScrollableList<E extends ContainerObjectSelectionLis
 	@Override
 	public void setScrollAmount(double scroll) {
 		cancelInertia();
-		if (ClientProxy.metadata.hasSmoothScroll()) {
+		if (scrolling || ClientProxy.metadata.hasSmoothScroll()) {
 			super.setScrollAmount(scroll);
+			smoothScroll.start((float) scrollAmount());
 		} else {
 			smoothScroll.target(Math.clamp((float) scroll, 0F, (float) maxScrollAmount()));
 		}
