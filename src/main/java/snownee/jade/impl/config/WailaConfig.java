@@ -198,6 +198,7 @@ public class WailaConfig implements IWailaConfig {
 						.fieldOf("displayMode")
 						.orElse(DisplayMode.TOGGLE)
 						.forGetter(General::getDisplayMode),
+				Codec.floatRange(0, 2).fieldOf("displayDelay").orElse(0F).forGetter(General::getDisplayDelay),
 				StringRepresentable.fromEnum(FluidMode::values)
 						.fieldOf("fluidMode")
 						.orElse(FluidMode.ANY)
@@ -222,6 +223,7 @@ public class WailaConfig implements IWailaConfig {
 		private boolean displayEntities;
 		private boolean displayBosses;
 		private DisplayMode displayMode;
+		private float displayDelay;
 		private FluidMode fluidMode;
 		private float extendedReach;
 		private boolean debug;
@@ -269,6 +271,7 @@ public class WailaConfig implements IWailaConfig {
 				boolean displayEntities,
 				boolean displayBosses,
 				DisplayMode displayMode,
+				float displayDelay,
 				FluidMode fluidMode,
 				PerspectiveMode perspectiveMode,
 				float extendedReach,
@@ -282,6 +285,7 @@ public class WailaConfig implements IWailaConfig {
 			this.displayEntities = displayEntities;
 			this.displayBosses = displayBosses;
 			this.displayMode = displayMode;
+			this.displayDelay = displayDelay;
 			this.fluidMode = fluidMode;
 			this.perspectiveMode = perspectiveMode;
 			this.extendedReach = extendedReach;
@@ -330,6 +334,16 @@ public class WailaConfig implements IWailaConfig {
 		@Override
 		public void setDisplayMode(DisplayMode displayMode) {
 			this.displayMode = displayMode;
+		}
+
+		@Override
+		public float getDisplayDelay() {
+			return displayDelay;
+		}
+
+		@Override
+		public void setDisplayDelay(float displayDelay) {
+			this.displayDelay = Math.clamp(displayDelay, 0, 2);
 		}
 
 		@Override

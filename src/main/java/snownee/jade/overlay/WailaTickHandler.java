@@ -1,6 +1,7 @@
 package snownee.jade.overlay;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.concurrent.CompletableFuture;
 
 import org.apache.commons.lang3.mutable.MutableObject;
@@ -31,7 +32,9 @@ import net.minecraft.world.phys.Vec3;
 import snownee.jade.Jade;
 import snownee.jade.api.Accessor;
 import snownee.jade.api.AccessorClientHandler;
+import snownee.jade.api.BlockAccessor;
 import snownee.jade.api.EmptyAccessor;
+import snownee.jade.api.EntityAccessor;
 import snownee.jade.api.IServerDataProvider;
 import snownee.jade.api.JadeIds;
 import snownee.jade.api.callback.JadeBeforeTooltipCollectCallback;
@@ -62,6 +65,11 @@ public class WailaTickHandler {
 	public ProgressTracker progressTracker = new ProgressTracker();
 	public @Nullable BoxElementImpl rootElement;
 	public @Nullable State state;
+	private @Nullable Object focusedTarget;
+	private long focusStartTime;
+	private boolean delayPending;
+	private @Nullable Object lastShownTarget;
+	private @Nullable Object rootTarget;
 
 	public void narrate(Element element, boolean dedupe) {
 		if (System.currentTimeMillis() - lastNarrationTime < 500) {
@@ -100,7 +108,50 @@ public class WailaTickHandler {
 		lastNarration = "";
 		state = null;
 		rootElement = null;
+		rootTarget = null;
 		progressTracker.clear();
+		resetFocus();
+	}
+
+	public void clearWorldState() {
+		OverlayRenderer.clearLingerTooltip();
+		clearState();
+		lastShownTarget = null;
+	}
+
+	private void resetFocus() {
+		focusedTarget = null;
+		focusStartTime = 0;
+		delayPending = false;
+	}
+
+	private static @Nullable Object focusTarget(Accessor<?> accessor) {
+		return switch (accessor) {
+			case BlockAccessor blockAccessor -> blockAccessor.getPosition();
+			case EntityAccessor entityAccessor -> entityAccessor.getEntity().getUUID();
+			default -> accessor.getTarget();
+		};
+	}
+
+	private boolean updateFocus(Object target) {
+		if (!Objects.equals(focusedTarget, target)) {
+			focusedTarget = target;
+			focusStartTime = System.currentTimeMillis();
+			return true;
+		}
+		return false;
+	}
+
+	public boolean isFocusDelayElapsed() {
+		float delay = IWailaConfig.get().general().getDisplayDelay();
+		if (delay <= 0) {
+			return true;
+		}
+		return focusedTarget != null && System.currentTimeMillis() - focusStartTime >= (long) (delay * 1000);
+	}
+
+	public boolean isDisplayReady() {
+		return Objects.equals(rootTarget, focusedTarget) && isFocusDelayElapsed();
 	}
 
 	@SuppressWarnings("deprecation")
@@ -108,8 +159,7 @@ public class WailaTickHandler {
 		Minecraft mc = Minecraft.getInstance();
 		Level level = mc.level;
 		if (level == null) {
-			OverlayRenderer.clearLingerTooltip();
-			clearState();
+			clearWorldState();
 			return;
 		}
 
@@ -126,6 +176,7 @@ public class WailaTickHandler {
 		}
 
 		if (ClientProxy.shouldHideWithGui(mc, mc.gui.screen())) {
+			resetFocus();
 			return;
 		}
 
@@ -198,7 +249,6 @@ public class WailaTickHandler {
 			accessor.setServerData(null);
 		}
 
-		ObjectDataCenter.set(accessor);
 		var handler = WailaClientRegistration.instance().getAccessorHandler(accessor.getAccessorType());
 
 		if (!handler.shouldDisplay(accessor)) {
@@ -206,6 +256,27 @@ public class WailaTickHandler {
 			return;
 		}
 
+		Object targetKey = focusTarget(accessor);
+		boolean focusChanged = updateFocus(targetKey);
+		boolean returning = focusChanged && Objects.equals(targetKey, lastShownTarget) &&
+				(delayPending || OverlayRenderer.hasLingeringTooltip());
+		if (returning) {
+			focusStartTime = 0;
+		}
+		if (!(mc.gui.screen() instanceof PreviewOptionsScreen) && !isFocusDelayElapsed()) {
+			delayPending = true;
+			return;
+		}
+		if (delayPending) {
+			delayPending = false;
+			if (!Objects.equals(targetKey, lastShownTarget)) {
+				rootElement = null;
+				rootTarget = null;
+				OverlayRenderer.clearLingerTooltip();
+			}
+		}
+		lastShownTarget = targetKey;
+		ObjectDataCenter.set(accessor);
 		state = State.create(state, accessor, handler, state == null ? null : state.data);
 		if (accessor.isServerConnected()) {
 			CompoundTag data = accessor.getServerData();
@@ -286,6 +357,7 @@ public class WailaTickHandler {
 			OverlayRenderer.animation.startTime = System.currentTimeMillis();
 		}
 		rootElement = newElement;
+		rootTarget = targetKey;
 		themes.setThemeOverride(null);
 	}
 

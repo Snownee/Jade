@@ -46,6 +46,6 @@ public final class ObjectDataCenter {
 	public static void disconnect() {
 		serverConnected = false;
 		lastObject = null;
-		JadeClient.tickHandler().clearState();
+		JadeClient.tickHandler().clearWorldState();
 	}
 }

@@ -59,6 +59,11 @@ public class OverlayRenderer {
 			return false;
 		}
 
+		if (!(Minecraft.getInstance().gui.screen() instanceof PreviewOptionsScreen) && !JadeUI.isPinned() &&
+				!JadeClient.tickHandler().isDisplayReady()) {
+			return false;
+		}
+
 		BossBarOverlapMode mode = general.getBossBarOverlapMode();
 		if (mode == BossBarOverlapMode.HIDE_TOOLTIP && !(Minecraft.getInstance().gui.screen() instanceof BaseOptionsScreen) &&
 				ClientProxy.getBossBarRect() != null) {
@@ -252,5 +257,9 @@ public class OverlayRenderer {
 
 	public static void clearLingerTooltip() {
 		lingerTooltip = null;
+	}
+
+	public static boolean hasLingeringTooltip() {
+		return lingerTooltip != null;
 	}
 }

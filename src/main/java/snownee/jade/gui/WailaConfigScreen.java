@@ -116,6 +116,7 @@ public class WailaConfigScreen extends PreviewOptionsScreen {
 		editIgnoreList(entry, "hide-blocks", () -> WailaClientRegistration.instance().reloadIgnoreLists());
 		options.choices("display_fluids", general::getDisplayFluids, general::setDisplayFluids).parent(entry);
 		options.choices("display_mode", general::getDisplayMode, general::setDisplayMode);
+		options.slider("display_delay", general::getDisplayDelay, general::setDisplayDelay, 0, 2, f -> Math.round(f * 10) / 10F);
 		OptionValue<?> value = options.choices("item_mod_name", general::showItemModNameTooltip, general::setItemModNameTooltip);
 		List<String> modNames = ClientProxy.metadata.disableItemModNameTooltip().stream()
 				.map($ -> ModIdentification.getModFullName($).orElse($))
