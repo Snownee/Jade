@@ -57,11 +57,11 @@ import net.neoforged.neoforge.client.ItemDecoratorHandler;
 import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.CustomizeGuiOverlayEvent;
+import net.neoforged.neoforge.client.event.CustomizeHudOverlayEvent;
 import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
-import net.neoforged.neoforge.client.event.RenderGuiEvent;
+import net.neoforged.neoforge.client.event.RenderHudEvent;
 import net.neoforged.neoforge.client.event.RenderTooltipEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.client.fluid.FluidTintSource;
@@ -208,7 +208,7 @@ public final class ClientProxy {
 		listeners.add(listener);
 	}
 
-	private static void drawBossBarPre(CustomizeGuiOverlayEvent.BossEventProgress event) {
+	private static void drawBossBarPre(CustomizeHudOverlayEvent.BossEventProgress event) {
 		IWailaConfig.BossBarOverlapMode mode = Jade.config().general().getBossBarOverlapMode();
 		if (mode == IWailaConfig.BossBarOverlapMode.HIDE_BOSS_BAR && OverlayRenderer.shown) {
 			event.setCanceled(true);
@@ -219,7 +219,7 @@ public final class ClientProxy {
 		// NO-OP
 	}
 
-	public static void drawBossBarPostInternal(CustomizeGuiOverlayEvent.BossEventProgress event) {
+	public static void drawBossBarPostInternal(CustomizeHudOverlayEvent.BossEventProgress event) {
 		IWailaConfig.BossBarOverlapMode mode = Jade.config().general().getBossBarOverlapMode();
 		if (mode == IWailaConfig.BossBarOverlapMode.PUSH_DOWN) {
 			bossbarHeight = event.getY() + event.getIncrement();
@@ -273,7 +273,7 @@ public final class ClientProxy {
 	}
 
 	public static void renderItemDecorationsExtra(GuiGraphicsExtractor guiGraphics, Font font, ItemStack stack, int x, int y, String text) {
-		ItemDecoratorHandler.of(stack).render(guiGraphics, font, stack, x, y);
+		ItemDecoratorHandler.of(stack).extractDecorations(guiGraphics, font, stack, x, y, false);
 	}
 
 	public static GameType getGameMode() {
@@ -325,7 +325,7 @@ public final class ClientProxy {
 		NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, ClientProxy::drawBossBarPre);
 		NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, true, ClientProxy::drawBossBarPostInternal);
 		NeoForge.EVENT_BUS.addListener(
-				RenderGuiEvent.Post.class, event -> {
+				RenderHudEvent.Post.class, event -> {
 					if (Minecraft.getInstance().gui.screen() == null) {
 						GuiGraphicsExtractor guiGraphics = event.getGuiGraphics();
 						onRenderTick(guiGraphics, guiGraphics.deltaTracker().getRealtimeDeltaTicks());

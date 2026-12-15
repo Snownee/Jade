@@ -20,11 +20,9 @@ import com.google.common.collect.Sets;
 import com.mojang.datafixers.util.Either;
 
 import net.minecraft.advancements.predicates.ItemPredicate;
-import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
@@ -142,11 +140,7 @@ public final class CommonProxy {
 	}
 
 	public static String getModIdFromItem(ItemStack stack) {
-		HolderLookup.Provider registries = RegistryAccess.EMPTY;
-		if (isPhysicallyClient() && Minecraft.getInstance().level != null) {
-			registries = Minecraft.getInstance().level.registryAccess();
-		}
-		String modid = stack.getItem().getCreatorModId(registries, stack);
+		String modid = stack.getItem().getCreatorModId(stack);
 		if (modid != null && !Identifier.DEFAULT_NAMESPACE.equals(modid)) {
 			return modid;
 		}
