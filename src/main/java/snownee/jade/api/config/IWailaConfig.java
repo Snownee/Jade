@@ -171,6 +171,10 @@ public interface IWailaConfig {
 
 		void setDisplayMode(DisplayMode displayMode);
 
+		float getDisplayDelay();
+
+		void setDisplayDelay(float displayDelay);
+
 		boolean shouldHideFromTabList();
 
 		boolean shouldHideFromGUIs();
