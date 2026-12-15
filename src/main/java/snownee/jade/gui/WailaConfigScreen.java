@@ -38,6 +38,7 @@ import snownee.jade.gui.config.OptionButton;
 import snownee.jade.gui.config.OptionsList;
 import snownee.jade.gui.config.value.CycleOptionValue;
 import snownee.jade.gui.config.value.OptionValue;
+import snownee.jade.gui.config.value.SliderOptionValue;
 import snownee.jade.impl.WailaClientRegistration;
 import snownee.jade.impl.theme.ThemeHelper;
 import snownee.jade.test.OptionsNavTest;
@@ -116,7 +117,14 @@ public class WailaConfigScreen extends PreviewOptionsScreen {
 		editIgnoreList(entry, "hide-blocks", () -> WailaClientRegistration.instance().reloadIgnoreLists());
 		options.choices("display_fluids", general::getDisplayFluids, general::setDisplayFluids).parent(entry);
 		options.choices("display_mode", general::getDisplayMode, general::setDisplayMode);
-		options.slider("display_delay", general::getDisplayDelay, general::setDisplayDelay, 0, 2, f -> Math.round(f * 10) / 10F);
+		options.slider(
+				"display_delay",
+				general::getDisplayDelay,
+				general::setDisplayDelay,
+				0,
+				2,
+				f -> Math.round(f * 10) / 10F,
+				SliderOptionValue.Unit.SECONDS);
 		OptionValue<?> value = options.choices("item_mod_name", general::showItemModNameTooltip, general::setItemModNameTooltip);
 		List<String> modNames = ClientProxy.metadata.disableItemModNameTooltip().stream()
 				.map($ -> ModIdentification.getModFullName($).orElse($))
@@ -133,7 +141,14 @@ public class WailaConfigScreen extends PreviewOptionsScreen {
 
 		options.choices("hide_from_guis", general::shouldHideFromGUIs, general::setHideFromGUIs);
 		options.choices("boss_bar_overlap", general::getBossBarOverlapMode, general::setBossBarOverlapMode);
-		options.slider("reach_distance", general::getExtendedReach, general::setExtendedReach, 0, 20, f -> Mth.floor(f * 2) / 2F);
+		options.slider(
+				"reach_distance",
+				general::getExtendedReach,
+				general::setExtendedReach,
+				0,
+				20,
+				f -> Mth.floor(f * 2) / 2F,
+				SliderOptionValue.Unit.METERS);
 		options.choices("perspective_mode", general::getPerspectiveMode, general::setPerspectiveMode);
 
 		IWailaConfig.Overlay overlay = IWailaConfig.get().overlay();
@@ -204,14 +219,15 @@ public class WailaConfigScreen extends PreviewOptionsScreen {
 		});
 		styleEntry.parent(themeEntry);
 		styleEntry.updateValue();
-		opacityEntry = options.slider("overlay_alpha", overlay::getAlpha, overlay::setAlpha);
+		opacityEntry = options.slider("overlay_alpha", overlay::getAlpha, overlay::setAlpha, SliderOptionValue.Unit.PERCENT);
 		options.forcePreview.add(options.slider(
 				"overlay_scale",
 				overlay::getOverlayScale,
 				overlay::setOverlayScale,
 				0.2f,
 				2,
-				FloatUnaryOperator.identity()));
+				FloatUnaryOperator.identity(),
+				SliderOptionValue.Unit.TIMES));
 		options.choices("display_item", overlay::getIconMode, overlay::setIconMode);
 		options.choices("animation", overlay::getAnimation, overlay::setAnimation);
 
@@ -234,7 +250,11 @@ public class WailaConfigScreen extends PreviewOptionsScreen {
 		options.choices("tts_mode", accessibility::getTTSMode, accessibility::setTTSMode);
 		options.choices("narrate_keys", accessibility::getNarrateKeys, accessibility::setNarrateKeys);
 		options.choices("always_list_mode", accessibility::getAlwaysListMode, accessibility::setAlwaysListMode);
-		options.slider("text_background_opacity", accessibility::getTextBackgroundOpacity, accessibility::setTextBackgroundOpacity);
+		options.slider(
+				"text_background_opacity",
+				accessibility::getTextBackgroundOpacity,
+				accessibility::setTextBackgroundOpacity,
+				SliderOptionValue.Unit.PERCENT);
 		options.choices("flip_main_hand", accessibility::getFlipMainHand, accessibility::setFlipMainHand);
 
 		OptionsList.Title dangerZone = options.title("danger_zone");

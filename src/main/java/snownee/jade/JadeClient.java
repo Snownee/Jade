@@ -22,6 +22,7 @@ import net.minecraft.client.resources.language.I18n;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
@@ -349,7 +350,7 @@ public final class JadeClient {
 					objects[i] = component.getString();
 				}
 			}
-			return MessageFormat.format(I18n.get(s), objects);
+			return MessageFormat.format(Language.getInstance().getOrDefault(s), objects);
 		} catch (Exception e) {
 			return I18n.get(s, objects);
 		}
