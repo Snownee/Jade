@@ -53,6 +53,7 @@ import snownee.jade.impl.Tooltip;
 import snownee.jade.impl.WailaClientRegistration;
 import snownee.jade.impl.WailaCommonRegistration;
 import snownee.jade.impl.ui.BoxElementImpl;
+import snownee.jade.network.ReceiveDataPacket;
 import snownee.jade.track.ProgressTracker;
 import snownee.jade.util.ClientProxy;
 
@@ -328,6 +329,10 @@ public class WailaTickHandler {
 			}
 		} else {
 			handler.gatherComponents(accessor, $ -> tooltip);
+		}
+
+		if (state.data() != null && state.data().getBooleanOr(ReceiveDataPacket.DATA_TOO_LARGE_KEY, false)) {
+			tooltip.add(IThemeHelper.get().warning(Component.translatable("jade.data_too_large")));
 		}
 
 		if (accessor.isServersideContent()) {

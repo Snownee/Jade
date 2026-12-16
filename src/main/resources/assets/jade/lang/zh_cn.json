@@ -500,6 +500,7 @@
 	"jade.block_burn_odds": "燃烧几率：%s",
 	"jade.ignore_list.comment": "这是Jade目标的忽略列表。您可以将注册ID添加到\"values\"列表中。",
 	"jade.protocolMismatch": "您使用的Jade版本与服务器不同，请将Jade更新至%s。",
+	"jade.data_too_large": "数据过大，部分信息被截断",
 	"jade.metadata": "{lang:[zh_cn],tokens:{left_bracket:'[(（\\\\[【<《]',right_bracket:'[)）\\\\]】>》]',colon:'[:：]',symbol:'[|—,，/&-]'}}",
 	"jade.profile_preset.accessibility": "无障碍模式",
 	"jade.profile_preset.minimalism": "极简主义",
