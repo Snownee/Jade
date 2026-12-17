@@ -114,9 +114,11 @@ public enum HarvestToolProvider implements IBlockComponentProvider, ResourceMana
 		BlockPos pos = accessor.getPosition();
 		try {
 			float destroySpeed = state.getDestroySpeed(level, pos);
-			// player-sensitive method, used by Waystones
+			// Positive when breakable; -1 for player-sensitive protection (e.g. Waystones).
+			// 0 may also mean the held tool is invalid (e.g. No Tree Punching), so only
+			// treat it as unbreakable when the block itself has a negative destroy speed.
 			float destroyProgress = state.getDestroyProgress(player, level, pos);
-			if (destroySpeed < 0 || destroyProgress <= 0) {
+			if (destroyProgress < 0 || (destroySpeed < 0 && destroyProgress <= 0)) {
 				if (config.get(Identifiers.MC_SHOW_UNBREAKABLE)) {
 					Component text = IThemeHelper.get().failure(Component.translatable("jade.harvest_tool.unbreakable"));
 					tooltip.add(IElementHelper.get().text(text).message(null));
