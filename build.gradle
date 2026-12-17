@@ -177,3 +177,7 @@ tasks.register('apiJar', Jar) {
 artifacts {
     archives apiJar
 }
+
+tasks.named('publishModrinth') {
+    mustRunAfter(tasks.matching { it.name == 'publishCurseforge' })
+}
