@@ -1,8 +1,14 @@
 package snownee.jade.gui;
 
+import com.mojang.blaze3d.platform.cursor.CursorTypes;
+
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.ContainerObjectSelectionList;
 import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.resources.Identifier;
+import net.minecraft.util.ARGB;
 import net.minecraft.util.Util;
 import snownee.jade.api.ui.JadeUI;
 import snownee.jade.util.ClientProxy;
@@ -13,12 +19,17 @@ public abstract class SmoothScrollableList<E extends ContainerObjectSelectionLis
 	private static final float INERTIA_SPEED = 0.35F;
 	private static final float INERTIA_DISTANCE_FACTOR = 60F;
 	private static final float MAX_INERTIA_DISTANCE = 180F;
+	private static final long SCROLLBAR_HOLD_MS = 1000L;
+	private static final long SCROLLBAR_FADE_MS = 300L;
+	private static final Identifier SCROLLBAR_SPRITE = Identifier.withDefaultNamespace("widget/scroller");
 	private final SmoothChasingValue smoothScroll;
 	private final SmoothChasingValue inertiaScroll;
 	private boolean inertiaActive;
 	private boolean contentDragging;
 	private float dragVelocity;
 	private long lastDragTime;
+	private long scrollbarActivityTime;
+	private double lastScrollAmount;
 
 	public SmoothScrollableList(Minecraft client, int width, int height, int y, int itemHeight) {
 		super(client, width, height, y, itemHeight);
@@ -81,6 +92,31 @@ public abstract class SmoothScrollableList<E extends ContainerObjectSelectionLis
 	@Override
 	protected double scrollRate() {
 		return defaultEntryHeight * (!ClientProxy.metadata.hasFastScroll() && JadeUI.hasControlDown() ? 9 : 3);
+	}
+
+	@Override
+	protected void extractScrollbar(GuiGraphicsExtractor graphics) {
+		if (!scrollable()) {
+			return;
+		}
+		long now = Util.getMillis();
+		double scroll = scrollAmount();
+		boolean hovering = isOverScrollbar(graphics.mouseX(), graphics.mouseY());
+		boolean active = hovering || scrolling || contentDragging || inertiaActive;
+		if (active || scroll != lastScrollAmount) {
+			scrollbarActivityTime = now;
+		}
+		lastScrollAmount = scroll;
+		long idle = now - scrollbarActivityTime;
+		if (idle > SCROLLBAR_HOLD_MS + SCROLLBAR_FADE_MS) {
+			return;
+		}
+		float alpha = idle <= SCROLLBAR_HOLD_MS ? 1F : 1F - (float) (idle - SCROLLBAR_HOLD_MS) / SCROLLBAR_FADE_MS;
+		int color = ARGB.white(alpha);
+		graphics.blitSprite(GuiPipeline.TEXTURED, SCROLLBAR_SPRITE, scrollBarX(), scrollBarY(), scrollbarWidth(), scrollerHeight(), color);
+		if (hovering) {
+			graphics.requestCursor(scrolling ? CursorTypes.RESIZE_NS : CursorTypes.POINTING_HAND);
+		}
 	}
 
 	@Override
