@@ -164,6 +164,7 @@ publishMods {
         projectId = "nvQzSEkH"
         accessToken = providers.environmentVariable("MODRINTH_TOKEN")
         minecraftVersions.add(minecraft_version)
+        minecraftVersions.add("26.4")
         requires("fabric-api")
         optional("jei")
     }
