@@ -3,12 +3,12 @@ package snownee.jade.command;
 import java.util.Collection;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 
 import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import snownee.jade.Jade;
@@ -35,9 +35,9 @@ public class JadeServerCommand {
 									.sendSuccess(() -> Component.translatable("command.jade.max_position_deviation.get", value), false);
 							return 1;
 						})
-						.then(Commands.argument("value", IntegerArgumentType.integer(0, ServerConfig.MAX_POSITION_DEVIATION_LIMIT))
+						.then(Commands.argument("value", IntegerArgument.integer(0, ServerConfig.MAX_POSITION_DEVIATION_LIMIT))
 								.executes(context -> {
-									int value = IntegerArgumentType.getInteger(context, "value");
+									int value = IntegerArgument.getInteger(context, "value");
 									ServerConfig.setMaxPositionDeviation(value);
 									context.getSource()
 											.sendSuccess(() -> Component.translatable("command.jade.max_position_deviation.set", value), true);
