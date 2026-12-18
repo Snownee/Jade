@@ -107,6 +107,7 @@ import snownee.jade.api.view.IServerExtensionProvider;
 import snownee.jade.api.view.ViewGroup;
 import snownee.jade.command.JadeServerCommand;
 import snownee.jade.compat.TechRebornEnergyCompat;
+import snownee.jade.impl.config.ServerConfig;
 import snownee.jade.impl.lookup.WrappedHierarchyLookup;
 import snownee.jade.mixin.AbstractHorseAccess;
 import snownee.jade.network.ClientHandshakePacket;
@@ -636,10 +637,10 @@ public final class CommonProxy implements ModInitializer {
 		ServerLifecycleEvents.SERVER_STARTED.register(server -> {
 			if (server.isDedicatedServer()) {
 				loadComplete();
+				ServerConfig.get();
 			}
 		});
 
-		Jade.registerGameRules();
 		runDemoBootstrap("registerCommon");
 	}
 
