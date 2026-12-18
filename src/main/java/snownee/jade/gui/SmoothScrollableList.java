@@ -123,8 +123,8 @@ public abstract class SmoothScrollableList<E extends ContainerObjectSelectionLis
 	public boolean mouseDragged(MouseButtonEvent event, double dx, double dy) {
 		cancelInertia();
 		if (!scrolling) {
-			E entry = getEntryAtPosition(event.x(), event.y());
-			if (entry == null || !entry.isDragging()) {
+			E focused = getFocused();
+			if (focused == null || !focused.isDragging()) {
 				float current = (float) scrollAmount();
 				float target = Math.clamp(current - (float) dy, 0F, (float) maxScrollAmount());
 				long now = Util.getMillis();
