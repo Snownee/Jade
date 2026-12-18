@@ -497,8 +497,6 @@
 	"jade.metadata": "{lang:[ar_sa],nameClasses:{}}",
 	"jade.profile_preset.accessibility": "وضع سهولة الوصول",
 	"jade.profile_preset.minimalism": "البساطة",
-	"gamerule.jade.max_position_deviation": "أقصى انحراف لموضع Jade",
-	"gamerule.jade.max_position_deviation.description": "أقصى انحراف بالكتل لطلب البيانات من جانب الخادم في Jade. ارفعه للسماح بالاستخدام مع الكاميرا الحرة. اضبطه على 0 لمنع المدى الممتد.",
 	"__comment": "للاختبار فقط:",
 	"jade.modName.cpp": "Crafting++",
 	"mymod.fuel": "الوقود: %s تكة",

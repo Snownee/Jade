@@ -27,7 +27,6 @@ import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentUtils;
 import net.minecraft.network.chat.HoverEvent;
@@ -88,10 +87,10 @@ import net.neoforged.neoforge.entity.PartEntity;
 import net.neoforged.neoforge.event.EventHooks;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.TagsUpdatedEvent;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidInstance;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
-import net.neoforged.neoforge.registries.RegisterEvent;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.energy.EnergyHandler;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
@@ -115,6 +114,7 @@ import snownee.jade.api.view.FluidView;
 import snownee.jade.api.view.IServerExtensionProvider;
 import snownee.jade.api.view.ViewGroup;
 import snownee.jade.command.JadeServerCommand;
+import snownee.jade.impl.config.ServerConfig;
 import snownee.jade.impl.lookup.WrappedHierarchyLookup;
 import snownee.jade.mixin.AbstractHorseAccess;
 import snownee.jade.mixin.forge.CanItemPerformAbilityAccess;
@@ -647,13 +647,12 @@ public final class CommonProxy {
 									ShowOverlayPacket.CODEC,
 									(payload, context) -> ShowOverlayPacket.handle(payload, context::enqueueWork));
 				});
-		modBus.addListener(
-				RegisterEvent.class, event -> {
-					if (event.getRegistryKey() == Registries.GAME_RULE) {
-						Jade.registerGameRules();
-					}
-				});
 		NeoForge.EVENT_BUS.addListener(CommonProxy::registerServerCommand);
+		NeoForge.EVENT_BUS.addListener((ServerStartedEvent event) -> {
+			if (event.getServer().isDedicatedServer()) {
+				ServerConfig.get();
+			}
+		});
 		runDemoBootstrap("registerCommon");
 		if (isPhysicallyClient()) {
 			ClientProxy.init(modBus);

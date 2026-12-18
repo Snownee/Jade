@@ -483,8 +483,6 @@
 	"jade.metadata": "{lang:[zh_tw],tokens:{left_bracket:'[(（\\\\[【<《]',right_bracket:'[)）\\\\]】>》]',colon:'[:：]',symbol:'[|—,，/&-]'}}",
 	"jade.profile_preset.accessibility": "協助工具模式",
 	"jade.profile_preset.minimalism": "極簡主義",
-	"gamerule.jade.max_position_deviation": "Jade 最大位置偏差",
-	"gamerule.jade.max_position_deviation.description": "Jade 請求伺服器端數據的最大偏差值（單位為方塊）。設置較高數值可支援自由視角模式。設為 0 則禁止觸及距離延伸功能。",
 	"__comment": "僅供測試：",
 	"jade.modName.cpp": "Crafting++",
 	"mymod.fuel": "燃料：%s 刻",

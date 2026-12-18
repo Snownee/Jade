@@ -482,8 +482,6 @@
 	"jade.metadata": "{lang:[uk_ua],nameClasses:{}}",
 	"jade.profile_preset.accessibility": "Режим доступности",
 	"jade.profile_preset.minimalism": "Мінімалістичний",
-	"gamerule.jade.max_position_deviation": "Макс. відхилення позиції Jade",
-	"gamerule.jade.max_position_deviation.description": "Максимальне відхилення в блоках для запиту даних на стороні сервера для Jade. Установіть його вище, щоб дозволити використання з Freecam. Установіть значення 0, щоб заборонити розширене охоплення.",
 	"__comment": "Тільки для тестування:",
 	"jade.modName.cpp": "Crafting++",
 	"mymod.fuel": "Паливо: %s тактів",

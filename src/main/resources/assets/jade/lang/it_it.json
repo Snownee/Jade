@@ -487,8 +487,6 @@
 	"jade.metadata": "{lang:[en_us],nameClasses:{}}",
 	"jade.profile_preset.accessibility": "Modalità accessibilità",
 	"jade.profile_preset.minimalism": "Minimalismo",
-	"gamerule.jade.max_position_deviation": "Deviazione posizione massima Jade",
-	"gamerule.jade.max_position_deviation.description": "La deviazione massima in blocchi per la richiesta dei dati lato server per Jade. Impostalo più alto per l'uso con freecam. Imposta a 0 per disabilitare la portata estesa.",
 	"__comment": "Only for testing:",
 	"jade.modName.cpp": "Crafting++",
 	"mymod.fuel": "Carburante: %s tick",
