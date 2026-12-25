@@ -215,14 +215,21 @@ public final class CommonProxy {
 
 	public static int showOrHideFromServer(Collection<ServerPlayer> players, boolean show) {
 		ShowOverlayPacket msg = new ShowOverlayPacket(show);
+		int count = 0;
 		for (ServerPlayer player : players) {
-			player.connection.send(msg);
+			if (player.connection.hasChannel(msg)) {
+				player.connection.send(msg);
+				count++;
+			}
 		}
-		return players.size();
+		return count;
 	}
 
 	private static void playerJoin(PlayerEvent.PlayerLoggedInEvent event) {
 		ServerPlayer player = (ServerPlayer) event.getEntity();
+		if (!player.connection.hasChannel(ServerPingPacket.TYPE)) {
+			return;
+		}
 		String configs = PluginConfig.INSTANCE.getServerConfigs();
 		List<Block> shearableBlocks = HarvestToolProvider.INSTANCE.getShearableBlocks();
 		if (!configs.isEmpty()) {
