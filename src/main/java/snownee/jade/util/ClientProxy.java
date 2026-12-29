@@ -137,9 +137,15 @@ public final class ClientProxy {
 			return;
 		}
 		FormattedText name = JadeClient.appendModName(event.getItemStack());
-		if (name != null) {
-			event.getTooltipElements().add(Either.left(name));
+		if (name == null) {
+			return;
 		}
+		var elements = event.getTooltipElements();
+		// REI can supply the mod name before this event. Never treat the item title as a mod name.
+		if (elements.size() > 1 && elements.getLast().left().filter(line -> line.getString().equals(name.getString())).isPresent()) {
+			return;
+		}
+		elements.add(Either.left(name));
 	}
 
 	public static void onRenderTick(GuiGraphics guiGraphics, float tickDelta) {
